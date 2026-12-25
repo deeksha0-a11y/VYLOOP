@@ -1,0 +1,3817 @@
+
+
+.vyloop-home {
+    width: 100%;
+    max-width: 760px;
+    padding: 22px 24px 115px;
+    margin: auto;
+}
+
+/* Header */
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+.home-logo {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: 3px;
+    color: var(--primary);
+}
+
+.home-profile {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+/* Welcome */
+
+.home-welcome {
+    margin-bottom: 26px;
+}
+
+.welcome-label,
+.card-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: var(--primary);
+    margin-bottom: 9px;
+}
+
+.home-welcome h1 {
+    font-size: 29px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.home-welcome > p:last-child {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Progress card */
+
+.today-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    margin-bottom: 32px;
+}
+
+.today-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.today-card-heading h2 {
+    text-align: left;
+    font-size: 19px;
+    margin: 0;
+}
+
+.today-status {
+    font-size: 11px;
+    color: var(--primary);
+    background: var(--surface-soft);
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+.today-progress-number {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 24px 0 15px;
+}
+
+.today-progress-number h3 {
+    font-size: 37px;
+    color: var(--primary);
+}
+
+.today-progress-number p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.home-progress-track {
+    height: 9px;
+    background: var(--surface-soft);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.home-progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.today-progress-message {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+/* Section headings */
+
+.home-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.home-section-heading h2 {
+    text-align: left;
+    font-size: 20px;
+    margin: 0;
+}
+
+.home-summary,
+.home-activity,
+.home-reminders {
+    margin-bottom: 32px;
+}
+
+/* Summary cards */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.summary-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.summary-item p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.summary-item h3 {
+    font-size: 27px;
+    color: var(--text);
+    margin-top: 9px;
+}
+
+/* Activity and reminders */
+
+.home-empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.home-empty-state p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.home-text-link {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Bottom navigation */
+
+.app-bottom-nav {
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    min-height: 72px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 5px;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.nav-item.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.nav-symbol {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.nav-share {
+    gap: 3px;
+}
+
+.share-symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .vyloop-home {
+        padding: 18px 16px 105px;
+    }
+
+    .home-welcome h1 {
+        font-size: 25px;
+    }
+
+    .today-card {
+        padding: 19px;
+    }
+
+    .today-progress-number h3 {
+        font-size: 32px;
+    }
+
+    .summary-item {
+        padding: 15px;
+    }
+
+    .app-bottom-nav {
+        min-height: 68px;
+    }
+}
+/* VYLOOP DESIGN VARIABLES */
+
+:root {
+    --primary: #1F5C46;
+    --surface: #FFFFFF;
+    --surface-soft: #E8EDE9;
+    --border: #E2E7E3;
+    --text-muted: #737B76;
+    --text: #252B27;
+    --background: #F7F8F6;
+}
+
+/* =====================================
+   VYLOOP HOME - PDF DESIGN
+===================================== */
+
+body:has(.vyloop-home) {
+    background: #F7F6F3;
+    color: #1C1C1A;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.vyloop-home {
+    width: 100%;
+    max-width: 512px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 38px 26px 125px;
+}
+
+/* Greeting */
+
+.vyloop-home .home-welcome {
+    margin-bottom: 26px;
+}
+
+.vyloop-home .home-date {
+    color: #777773;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.vyloop-home .home-welcome h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Common cards */
+
+.vyloop-home .home-card {
+    background: #FFFFFF;
+    border: 1px solid #E3E1DB;
+    border-radius: 17px;
+    box-sizing: border-box;
+}
+
+/* Today's progress */
+
+.vyloop-home .today-card {
+    padding: 21px;
+    margin-bottom: 24px;
+}
+
+.vyloop-home .home-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.vyloop-home .home-eyebrow {
+    color: #777773;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.vyloop-home .home-card-heading span:last-child {
+    color: #777773;
+    font-size: 14px;
+}
+
+.vyloop-home .home-progress-track {
+    height: 7px;
+    background: #E9E7E1;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.vyloop-home .home-progress-fill {
+    height: 100%;
+    background: #1F5C46;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.vyloop-home .today-card > p {
+    color: #777773;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Streak and points */
+
+.vyloop-home .home-metrics {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.vyloop-home .metric-card {
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 21px;
+    min-height: 142px;
+    box-sizing: border-box;
+}
+
+.vyloop-home .metric-card .home-eyebrow {
+    margin-bottom: 12px;
+}
+
+.vyloop-home .metric-card h2 {
+    font-size: 38px;
+    margin: 0 0 8px;
+}
+
+.vyloop-home .metric-card > p:last-child {
+    color: #777773;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Activity sections */
+
+.vyloop-home .home-section {
+    margin-bottom: 24px;
+}
+
+.vyloop-home .home-section > .home-eyebrow {
+    margin-bottom: 14px;
+}
+
+.vyloop-home .home-empty-state {
+    padding: 20px;
+}
+
+.vyloop-home .home-empty-state p {
+    color: #777773;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Bottom navigation */
+
+.app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 76px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border-top: 1px solid #E3E1DB;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding: 7px 8px 5px;
+}
+
+.app-bottom-nav .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #777773;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.app-bottom-nav .nav-symbol {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.app-bottom-nav .nav-item.active {
+    color: #1F5C46;
+}
+
+.app-bottom-nav .nav-share {
+    color: #FFFFFF;
+    margin-top: -28px;
+    gap: 5px;
+}
+
+.app-bottom-nav .share-symbol {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #1F5C46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    border: 4px solid #F7F6F3;
+    box-sizing: border-box;
+}
+
+.app-bottom-nav .nav-share span:last-child {
+    color: #1F5C46;
+    font-weight: 700;
+}
+
+/* Smaller screens */
+
+@media (max-width: 380px) {
+    .vyloop-home {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .vyloop-home .home-eyebrow {
+        font-size: 12px;
+    }
+
+    .vyloop-home .metric-card {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   VYLOOP LOGIN & REGISTRATION DESIGN
+========================================= */
+
+body:has(.login-container) {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    box-sizing: border-box;
+    background: #F7F6F3;
+    font-family: Arial, sans-serif;
+    color: #26352E;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    padding: 40px;
+    background: #FFFFFF;
+    border: 1px solid #E8E8E2;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(30, 55, 40, 0.08);
+}
+
+.login-container .logo {
+    color: #1F5C46;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.login-container h2 {
+    font-size: 28px;
+    color: #26352E;
+    margin: 0 0 10px;
+}
+
+.login-container .subtitle {
+    color: #777F79;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-container form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34483D;
+    margin-top: 8px;
+}
+
+.login-container form input {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #DADFD9;
+    border-radius: 9px;
+    background: #FCFCFA;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-container form input:focus {
+    border-color: #1F5C46;
+    box-shadow: 0 0 0 3px rgba(31, 92, 70, 0.10);
+}
+
+.login-container .password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.login-container .password-wrapper input {
+    padding-right: 48px;
+}
+
+.login-container .toggle-password {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 5px;
+}
+
+.login-container .forgot {
+    text-align: right;
+    margin: 3px 0 12px;
+}
+
+.login-container a {
+    color: #1F5C46;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+.login-container form button[type="submit"] {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #1F5C46;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.login-container form button[type="submit"]:hover {
+    background: #174735;
+}
+
+.login-container .register {
+    text-align: center;
+    color: #737B75;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login-container #enableNotifications {
+    display: block;
+    margin: 18px auto 0;
+    padding: 10px 16px;
+    border: 1px solid #DADFD9;
+    border-radius: 8px;
+    background: #F7F6F3;
+    color: #52645A;
+    cursor: pointer;
+}
+
+/* Registration screen spacing */
+
+#registerContainer {
+    max-width: 450px;
+}
+
+#registerContainer .logo {
+    margin-bottom: 22px;
+}
+
+#registerContainer .subtitle {
+    margin-bottom: 18px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    body:has(.login-container) {
+        padding: 18px 12px;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+        border-radius: 16px;
+    }
+
+    .login-container h2 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   VYLOOP TASK PAGE
+========================================= */
+
+.task-page {
+    min-height: 100vh;
+    padding: 35px 24px 110px;
+    box-sizing: border-box;
+    background: #F7F6F3;
+    color: #26352E;
+    font-family: Arial, sans-serif;
+}
+
+.task-page .task-header,
+.task-page .task-content {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.task-page .task-header {
+    margin-bottom: 28px;
+}
+
+.task-page .task-header h1 {
+    font-size: 30px;
+    margin: 0 0 7px;
+    color: #26352E;
+}
+
+.task-page .task-header p {
+    color: #7A817B;
+    margin: 0;
+    font-size: 14px;
+}
+
+.task-page .task-calendar,
+.task-page .task-form-card,
+.task-page .scheduled-item {
+    background: #FFFFFF;
+    border: 1px solid #E8E8E2;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.task-page .task-calendar h2,
+.task-page .task-form-card h2,
+.task-page .scheduled-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #26352E;
+}
+
+.task-page .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.task-page .calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 4px;
+    border-radius: 11px;
+    color: #747D76;
+    font-size: 12px;
+    cursor: default;
+}
+
+.task-page .calendar-day strong {
+    font-size: 16px;
+    color: #26352E;
+}
+
+.task-page .calendar-day.selected {
+    background: #1F5C46;
+    color: #FFFFFF;
+}
+
+.task-page .calendar-day.selected strong {
+    color: #FFFFFF;
+}
+
+.task-page .task-type-switch {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: #F3F4F0;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.task-page .task-type-switch button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #69736C;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task-page .task-type-switch button.active {
+    background: #1F5C46;
+    color: #FFFFFF;
+}
+
+.task-page #taskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-page #taskForm label {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #46564B;
+}
+
+.task-page #taskForm input,
+.task-page #taskForm textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid #DDE1DB;
+    border-radius: 9px;
+    background: #FCFCFA;
+    color: #26352E;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.task-page #taskForm textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.task-page #taskForm input:focus,
+.task-page #taskForm textarea:focus {
+    border-color: #1F5C46;
+    box-shadow: 0 0 0 3px rgba(31, 92, 70, 0.08);
+}
+
+.task-page .task-save-button {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #1F5C46;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.task-page .task-save-button:hover {
+    background: #174735;
+}
+
+.task-page #taskMessage {
+    font-size: 13px;
+    color: #1F5C46;
+}
+
+.task-page .scheduled-section h2 {
+    margin-bottom: 15px;
+}
+
+.task-page .scheduled-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.task-page .scheduled-item-info {
+    min-width: 0;
+}
+
+.task-page .scheduled-type {
+    display: inline-block;
+    color: #1F5C46;
+    background: #EAF2ED;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.task-page .scheduled-item h3 {
+    margin: 9px 0 5px;
+    font-size: 16px;
+    color: #26352E;
+}
+
+.task-page .scheduled-item p {
+    margin: 4px 0;
+    color: #788079;
+    font-size: 12px;
+}
+
+.task-page .scheduled-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.task-page .scheduled-actions button {
+    border: 1px solid #DDE4DE;
+    background: #FFFFFF;
+    color: #1F5C46;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.task-page .task-empty,
+.task-page .task-error {
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E8E8E2;
+    border-radius: 12px;
+    color: #788079;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Five-item bottom navigation */
+
+.task-page .app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 75px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #FFFFFF;
+    border-top: 1px solid #E8E8E2;
+    z-index: 100;
+}
+
+.task-page .app-bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #818982;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.task-page .app-bottom-nav a small {
+    font-size: 11px;
+}
+
+.task-page .app-bottom-nav a.active {
+    color: #1F5C46;
+    font-weight: 700;
+}
+
+.task-page .app-bottom-nav .share-nav-item span {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -23px;
+    border-radius: 50%;
+    background: #1F5C46;
+    color: #FFFFFF;
+    font-size: 27px;
+    box-shadow: 0 4px 10px rgba(31, 92, 70, 0.2);
+}
+
+@media (max-width: 600px) {
+    .task-page {
+        padding: 25px 15px 100px;
+    }
+
+    .task-page .task-calendar,
+    .task-page .task-form-card,
+    .task-page .scheduled-item {
+        padding: 17px;
+    }
+
+    .task-page .calendar-days {
+        gap: 3px;
+    }
+
+    .task-page .scheduled-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==============================
+   VYLOOP SHARE PAGE
+============================== */
+
+.share-page {
+    min-height: 100vh;
+    background: #F7F6F3;
+    color: #292D2A;
+    padding-bottom: 110px;
+}
+
+.share-page .share-header {
+    padding: 32px 24px 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.share-page .share-header h1 {
+    font-size: 28px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.share-page .share-header p {
+    color: #777D77;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.share-page .share-content {
+    max-width: 650px;
+    margin: auto;
+    padding: 10px 20px 30px;
+}
+
+.share-page .share-photo-card,
+.share-page .share-audience-card {
+    background: #FFFFFF;
+    border: 1px solid #E9E9E4;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.share-page .share-photo-card h2,
+.share-page .share-audience-card h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+    font-weight: 650;
+}
+
+.share-page .photo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.share-page .photo-actions button {
+    min-height: 48px;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    background: #F8FAF8;
+    color: #1F5C46;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.share-page .photo-actions button span {
+    margin-right: 7px;
+    font-size: 17px;
+}
+
+.share-page .photo-preview {
+    min-height: 190px;
+    border: 1.5px dashed #CDD7CE;
+    border-radius: 14px;
+    background: #FAFBF9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #858C85;
+    margin-bottom: 22px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.share-page .photo-preview > span {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.share-page .photo-preview p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.share-page .photo-preview img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+.share-page .share-photo-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.share-page #shareCaption {
+    width: 100%;
+    min-height: 105px;
+    resize: vertical;
+    border: 1px solid #E1E5E0;
+    border-radius: 12px;
+    padding: 13px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    background: #FFFFFF;
+}
+
+.share-page #shareCaption:focus {
+    border-color: #1F5C46;
+}
+
+.share-page .audience-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 12px;
+    border: 1px solid #E9EDE9;
+    border-radius: 12px;
+    margin-bottom: 11px;
+    cursor: pointer;
+}
+
+.share-page .audience-option input {
+    accent-color: #1F5C46;
+    width: 17px;
+    height: 17px;
+}
+
+.share-page .audience-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.share-page .audience-option strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.share-page .audience-option small {
+    color: #858B85;
+    font-size: 12px;
+}
+
+.share-page #shareMessage {
+    font-size: 13px;
+    color: #A15B32;
+    min-height: 18px;
+    margin: 12px 0;
+}
+
+.share-page .share-submit-button {
+    width: 100%;
+    min-height: 49px;
+    border: none;
+    border-radius: 12px;
+    background: #1F5C46;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.share-page .share-submit-button:hover {
+    background: #194B39;
+}
+
+@media (max-width: 480px) {
+    .share-page .share-header {
+        padding: 25px 19px 15px;
+    }
+
+    .share-page .share-content {
+        padding: 10px 14px 25px;
+    }
+
+    .share-page .share-photo-card,
+    .share-page .share-audience-card {
+        padding: 18px;
+    }
+
+    .share-page .photo-actions {
+        gap: 8px;
+    }
+
+    .share-page .photo-actions button {
+        font-size: 12px;
+    }
+}
+
+/* =================================
+   SHARE PAGE — DESIGN REFINEMENTS
+================================= */
+
+.share-page {
+    background: #F6F5F1;
+    color: #000000;
+    font-family: Arial, sans-serif;
+}
+
+.share-page .share-header {
+    max-width: 562px;
+    padding: 20px 25px 10px;
+}
+
+.share-page .share-header h1 {
+    color: #000000;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.share-page .share-header p {
+    color: #000000;
+    font-size: 16px;
+}
+
+.share-page .share-content {
+    max-width: 562px;
+    padding: 15px 25px 30px;
+}
+
+.share-page .share-photo-card,
+.share-page .share-audience-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 24px;
+    box-shadow: none;
+}
+
+.share-page .share-photo-card h2 {
+    display: none;
+}
+
+.share-page .photo-actions {
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.share-page .photo-actions button {
+    min-height: 55px;
+    border: 1px solid #D0CEC8;
+    border-radius: 13px;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.share-page .photo-actions button:first-child {
+    background: #1D1D1B;
+    border-color: #1D1D1B;
+    color: #FFFFFF;
+}
+
+.share-page .photo-preview {
+    min-height: 263px;
+    height: 263px;
+    background: #1D1D1B;
+    border: none;
+    border-radius: 14px;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+}
+
+.share-page .photo-preview > span {
+    display: none;
+}
+
+.share-page .photo-preview p {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+.share-page .photo-preview img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+}
+
+.share-page .share-photo-card label {
+    color: #000000;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.share-page #shareCaption {
+    min-height: 54px;
+    height: 54px;
+    padding: 14px 15px;
+    border: 1px solid #D0CEC8;
+    border-radius: 13px;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    resize: none;
+    overflow-y: hidden;
+    outline: none;
+}
+
+.share-page #shareCaption::placeholder {
+    color: #777777;
+}
+
+.share-page .share-audience-card h2 {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.share-page .audience-option {
+    display: inline-flex;
+    padding: 12px 18px;
+    margin: 0 6px 12px 0;
+    border: 1px solid #D0CEC8;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.share-page .audience-option input {
+    display: none;
+}
+
+.share-page .audience-option span {
+    display: block;
+}
+
+.share-page .audience-option strong {
+    color: #000000;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.share-page .audience-option small {
+    display: none;
+}
+
+.share-page .audience-option:has(input:checked) {
+    background: #1D1D1B;
+    border-color: #1D1D1B;
+}
+
+.share-page .audience-option:has(input:checked) strong {
+    color: #FFFFFF;
+}
+
+.share-page .share-submit-button {
+    min-height: 55px;
+    border-radius: 13px;
+    background: #A09E97;
+    color: #FFFFFF;
+    font-size: 17px;
+}
+
+.share-page .share-submit-button:hover {
+    background: #89877F;
+}
+
+.share-page #shareMessage {
+    color: #000000;
+}
+
+.share-page .app-bottom-nav a {
+    color: #000000;
+    text-decoration: none;
+}
+
+.share-page .app-bottom-nav a.active {
+    color: #1D1D1B;
+}
+
+@media (max-width: 480px) {
+    .share-page .share-header {
+        padding: 20px 25px 10px;
+    }
+
+    .share-page .share-content {
+        padding: 15px 25px 30px;
+    }
+
+    .share-page .photo-actions button {
+        font-size: 16px;
+    }
+}
+
+/* =================================
+   VYLOOP FEED PAGE
+================================= */
+
+.feed-page {
+    min-height: 100vh;
+    background: #F6F5F1;
+    color: #171717;
+    padding-bottom: 110px;
+    font-family: Arial, sans-serif;
+}
+
+.feed-page .feed-header {
+    max-width: 560px;
+    margin: auto;
+    padding: 28px 25px 18px;
+}
+
+.feed-page .feed-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: #171717;
+}
+
+.feed-page .feed-header p {
+    font-size: 16px;
+    color: #777777;
+    margin: 0;
+}
+
+.feed-page .feed-content {
+    max-width: 560px;
+    margin: auto;
+    padding: 0 25px 30px;
+}
+
+.feed-page .feed-card {
+    background: #FFFFFF;
+    border: 1px solid #E3E2DE;
+    border-radius: 17px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.feed-page .feed-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.feed-page h2 {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.feed-page #addFriendButton {
+    background: #FFFFFF;
+    border: 1px solid #DAD9D4;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #171717;
+    cursor: pointer;
+}
+
+.feed-page .friends-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.feed-page .feed-empty-message {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+.feed-page .feed-message {
+    color: #777777;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.feed-page .streaks-card h2 {
+    margin-bottom: 15px;
+}
+
+.feed-page #streaksList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feed-page .shared-achievements-section {
+    margin-top: 26px;
+}
+
+.feed-page .shared-achievements-section > h2 {
+    margin-bottom: 18px;
+}
+
+.feed-page .achievement-empty-card {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.feed-page .achievement-empty-card .feed-empty-message {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .feed-page .feed-header {
+        padding: 24px 20px 16px;
+    }
+
+    .feed-page .feed-content {
+        padding: 0 16px 30px;
+    }
+
+    .feed-page .feed-card {
+        padding: 17px;
+    }
+}
+
+/* =================================
+   VYLOOP GLOBAL BOTTOM NAVIGATION
+================================= */
+
+.app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 76px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: #FFFFFF;
+    border-top: 1px solid #E8E8E8;
+    z-index: 1000;
+}
+
+.app-bottom-nav .nav-item {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: #000000;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+.app-bottom-nav .nav-item > svg {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+    stroke: #000000;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.app-bottom-nav .nav-item span:not(.share-nav-circle) {
+    font-size: 11px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.app-bottom-nav .nav-item.active span:not(.share-nav-circle) {
+    font-weight: 800;
+}
+
+/* Share button */
+
+.app-bottom-nav .share-nav-circle {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+
+    background: #1F5C46;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-bottom-nav .share-nav-circle svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+/* Feed: three decreasing bold lines */
+
+.app-bottom-nav .feed-nav-icon {
+    stroke-width: 3.2;
+}
+
+/* Profile: black outer circle and black person */
+
+.app-bottom-nav [data-page="profile"] svg {
+    stroke-width: 2.2;
+}
+
+/* Active page */
+
+.app-bottom-nav .nav-item.active:not(.share-nav-item) {
+    color: #000000;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    .app-bottom-nav {
+        min-height: 72px;
+    }
+
+    .app-bottom-nav .nav-item > svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .app-bottom-nav .nav-item span:not(.share-nav-circle) {
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   VYLOOP PROFILE PAGE
+===================================== */
+
+.profile-page {
+    padding: 24px 20px 110px;
+    min-height: 100vh;
+    background: #F8F9F7;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #111111;
+}
+
+/* Header */
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-header h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 750;
+    color: #111111;
+}
+
+.profile-settings-btn {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+    color: #111111;
+}
+
+/* Profile card */
+
+.profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E8EAE7;
+    border-radius: 18px;
+    padding: 25px 18px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.profile-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #E7EEE9;
+    color: #1F5C46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.profile-card h2 {
+    font-size: 21px;
+    margin: 0 0 6px;
+    color: #111111;
+}
+
+.profile-card > p {
+    color: #777777;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.profile-card .profile-bio {
+    color: #555555;
+    margin: 14px 0;
+    line-height: 1.5;
+}
+
+.profile-edit-btn {
+    background: #1F5C46;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 25px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Progress statistics */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.profile-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E8EAE7;
+    border-radius: 13px;
+    padding: 17px 5px;
+    text-align: center;
+}
+
+.profile-stat-card h3 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #1F5C46;
+}
+
+.profile-stat-card p {
+    margin: 0;
+    font-size: 11px;
+    color: #666666;
+}
+
+/* Sections */
+
+.profile-section {
+    margin-bottom: 24px;
+}
+
+.profile-section h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+    color: #111111;
+}
+
+.profile-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-empty-card {
+    background: #FFFFFF;
+    border: 1px solid #E8EAE7;
+    border-radius: 13px;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.profile-empty-card p {
+    color: #777777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.scratch-cards-status,
+.scratch-cards-note {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.scratch-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.scratch-card {
+    min-width: 0;
+    padding: 14px;
+    border: 2px solid #171717;
+    border-radius: 13px;
+    background: #FFFFFF;
+}
+
+.scratch-card h4 {
+    margin: 0 0 10px;
+    color: #1F5C46;
+    font-size: 15px;
+}
+
+.scratch-card-instructions {
+    min-height: 32px;
+    margin: 0 0 8px;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.scratch-card-canvas {
+    display: block;
+    width: 100%;
+    height: 140px;
+    border: 1px solid #9E813D;
+    border-radius: 9px;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.scratch-card-claiming {
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+.scratch-card-message {
+    min-height: 18px;
+    margin: 8px 0 0;
+    color: #B42318;
+    font-size: 12px;
+}
+
+.scratch-card-locked {
+    display: grid;
+    min-height: 140px;
+    place-items: center;
+    border: 1px dashed #8B8B8B;
+    border-radius: 9px;
+    background: #F7F6F3;
+    color: #555555;
+    font-weight: 700;
+    text-align: center;
+}
+
+.scratch-card-reward {
+    display: flex;
+    min-height: 140px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.scratch-card-reward p {
+    margin: 0;
+    color: #333333;
+    font-size: 13px;
+}
+
+.scratch-card-reward strong {
+    color: #1F5C46;
+    font-size: 18px;
+}
+
+.scratch-card-reward span {
+    color: #666666;
+    font-size: 12px;
+}
+
+.scratch-card-reward code {
+    padding: 7px 9px;
+    border: 1px dashed #1F5C46;
+    border-radius: 6px;
+    background: #F4F7F4;
+    color: #171717;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.scratch-card-reward button {
+    border: 1px solid #171717;
+    border-radius: 7px;
+    padding: 7px 11px;
+    background: #FFFFFF;
+    color: #171717;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 520px) {
+    .scratch-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Account settings */
+
+.profile-menu-item {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #E8EAE7;
+    border-radius: 11px;
+    padding: 16px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    color: #111111;
+    cursor: pointer;
+    text-align: left;
+}
+
+.profile-menu-item span:last-child {
+    font-size: 21px;
+    color: #777777;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    .profile-page {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .profile-stat-card {
+        padding: 15px 3px;
+    }
+}
+/* =====================================
+   VYLOOP HOME NOTIFICATIONS
+===================================== */
+
+.vyloop-home .home-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.vyloop-home .home-welcome > div {
+    min-width: 0;
+}
+
+.notification-bell {
+    position: relative;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E3E1DB;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #1F5C46;
+    cursor: pointer;
+}
+
+.notification-bell:hover {
+    background: #F1F5F1;
+}
+
+#notificationBadge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+    border-radius: 20px;
+    background: #C94A43;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#notificationBadge[hidden],
+.notification-panel[hidden] {
+    display: none !important;
+}
+
+.notification-panel {
+    width: 100%;
+    box-sizing: border-box;
+    margin: -8px 0 24px;
+    padding: 18px;
+    background: #FFFFFF;
+    border: 1px solid #E3E1DB;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(30, 40, 32, 0.08);
+}
+
+.notification-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.notification-panel-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.notification-panel-heading button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: #F3F4F0;
+    cursor: pointer;
+}
+
+#notificationList {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-item {
+    padding: 14px 10px;
+    border-bottom: 1px solid #EEEDE8;
+}
+
+.notification-item.unread {
+    background: #F3F7F3;
+    border-radius: 10px;
+}
+
+.notification-item h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.notification-item p {
+    margin: 0 0 8px;
+    color: #626A63;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notification-item small {
+    color: #858B85;
+    font-size: 11px;
+}
+
+.notification-item button {
+    margin-top: 9px;
+    padding: 7px 11px;
+    border: 1px solid #D6E1D8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1F5C46;
+    cursor: pointer;
+}
+/* ===== VYLOOP Notification Improvements ===== */
+
+.notification-panel {
+    width: min(390px, calc(100vw - 24px));
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #202434;
+    border: 1px solid #e8eaf0;
+    box-shadow: 0 12px 35px rgba(20, 25, 45, 0.16);
+    z-index: 1000;
+}
+
+.notification-panel[hidden] {
+    display: none;
+}
+
+.notification-group-heading {
+    margin: 18px 0 10px;
+    color: #747b8d;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.notification-group-heading:first-child {
+    margin-top: 8px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    padding: 14px 12px;
+    margin-bottom: 9px;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.notification-item:hover {
+    background: #f8f9fc;
+}
+
+.notification-item.unread {
+    background: #f1f6ff;
+    border-color: #dce8ff;
+}
+
+.notification-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e9efff;
+    font-size: 17px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #202434;
+}
+
+.notification-content p {
+    margin: 0 0 7px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #646b7c;
+    overflow-wrap: anywhere;
+}
+
+.notification-time,
+.notification-read-label {
+    display: inline-block;
+    color: #9298a7;
+    font-size: 11px;
+}
+
+.notification-unread-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: #3978ed;
+}
+
+.mark-read-button {
+    display: block;
+    margin-top: 9px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #3978ed;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mark-read-button:hover {
+    text-decoration: underline;
+}
+
+.mark-read-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.notification-empty {
+    padding: 28px 12px;
+    text-align: center;
+    color: #858b99;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .notification-panel {
+        position: fixed;
+        top: 70px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: calc(100vh - 90px);
+    }
+}
+
+/* HOME TASK STATUS */
+.home-task-status-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.task-count-card {
+    border: 1.5px solid #222;
+    border-radius: 13px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: transparent;
+}
+
+.task-count-card span {
+    font-size: 13px;
+    color: #555;
+}
+
+.task-count-card strong {
+    font-size: 27px;
+    color: #171717;
+}
+
+.task-count-card.pending,
+.task-count-card.overdue {
+    border-color: #d92d20;
+}
+
+.task-count-card.pending span,
+.task-count-card.overdue span {
+    color: #d92d20;
+}
+
+/* ACTIVE TASKS */
+.home-task-card {
+    border: 1.5px solid #222;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 11px;
+    background: transparent;
+}
+
+.home-task-card h3 {
+    margin: 0 0 7px;
+    color: #171717;
+}
+
+.home-task-card p {
+    margin: 0 0 9px;
+    color: #666;
+    font-size: 13px;
+}
+
+.task-alert {
+    display: inline-block;
+    color: #d92d20;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* RECENTLY COMPLETED */
+.recent-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.recent-task-details {
+    border: 1.5px solid #222;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.recent-task-bar {
+    padding: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #171717;
+    list-style-position: inside;
+}
+
+.recent-task-expanded {
+    border-top: 1px solid #ddd;
+    padding: 12px 15px;
+    color: #666;
+    font-size: 13px;
+}
+
+.recent-task-expanded p {
+    margin: 5px 0;
+}
+/* Task bars */
+.home-task-card,
+.recent-task-details,
+.recent-task-bar {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* Your Task Status — all four cards */
+.task-count-card {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* Keep Pending and Overdue text red */
+.task-count-card.pending span,
+.task-count-card.overdue span {
+    color: #d92d20 !important;
+}
+
+/* 1. TODAY CARD */
+.today-card {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* 2. STREAK AND POINTS */
+.home-metrics .metric-card {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* 3. YOUR TASK STATUS */
+.home-task-status-list {
+    background: #ffffff !important;
+}
+
+.task-count-card {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* Preserve red alert distinction */
+.task-count-card.pending,
+.task-count-card.overdue {
+    border: 2px solid #d92d20 !important;
+}
+
+.task-count-card.pending span,
+.task-count-card.overdue span {
+    color: #d92d20 !important;
+}
+
+/* 4. PENDING AND OVERDUE TASK BARS */
+.home-task-card {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+/* 6. RECENTLY COMPLETED TASK BARS */
+.recent-task-details {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+}
+
+.recent-task-bar {
+    background: #ffffff !important;
+}
+
+/* =====================================
+   VYLOOP TASK PAGE - UPDATED DESIGN
+===================================== */
+
+.task-page {
+    background: #F7F6F3;
+    color: #252B27;
+}
+
+.task-calendar,
+.task-form-card,
+.scheduled-item {
+    background: #FFFFFF !important;
+    border: 2px solid #171717 !important;
+    border-radius: 16px;
+    color: #252B27;
+    box-shadow: none;
+}
+
+.task-form-card input,
+.task-form-card select,
+.task-form-card textarea {
+    background: #FFFFFF;
+    color: #171717;
+    border: 2px solid #252525;
+    border-radius: 9px;
+}
+
+.task-form-card label {
+    color: #171717;
+    font-weight: 700;
+}
+
+.alarm-settings {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #D8D8D8;
+    border-radius: 10px;
+    background: #F8F9F7;
+}
+
+.alarm-settings-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+.alarm-settings-row button {
+    border: 1.5px solid #171717;
+    border-radius: 9px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    color: #171717;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.alarm-settings-note {
+    margin: 0;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.scheduled-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.task-expandable {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.task-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+}
+
+.task-summary::-webkit-details-marker {
+    display: none;
+}
+
+.task-summary strong {
+    font-size: 15px;
+    color: #171717;
+}
+
+.task-expanded-content {
+    padding: 16px 20px;
+    border-top: 1px solid #D8D8D8;
+    background: #FFFFFF;
+}
+
+.task-expanded-content p {
+    color: #333333;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.scheduled-status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #E8EDE9;
+    color: #252B27;
+    white-space: nowrap;
+}
+
+.status-missed,
+.status-overdue,
+.status-pending {
+    background: #FCE8E8;
+    color: #B42318;
+    border: 1px solid #B42318;
+}
+
+.status-completed {
+    background: #E8EDE9;
+    color: #1F5C46;
+}
+
+.status-upcoming {
+    background: #EEEEEE;
+    color: #333333;
+}
+
+.scheduled-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.scheduled-actions button {
+    border: 2px solid #171717;
+    border-radius: 9px;
+    padding: 9px 16px;
+    background: #FFFFFF;
+    color: #171717;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.scheduled-actions button:hover {
+    background: #EEEEEE;
+}
+
+.task-expandable[open] .task-summary {
+    border-bottom: 1px solid #D8D8D8;
+}
+
+@media (max-width: 600px) {
+    .task-summary {
+        padding: 15px;
+    }
+
+    .task-expanded-content {
+        padding: 14px 15px;
+    }
+
+    .scheduled-actions button {
+        flex: 1;
+    }
+}
+
+/* Profile page - selective black outlines */
+
+/* Profile information */
+.profile-card {
+    border: 2px solid #171717 !important;
+}
+
+/* Points, Day Streak and Goals */
+.profile-stats .profile-stat-card {
+    border: 2px solid #171717 !important;
+}
+
+/* White task bars inside Scratch Cards */
+.profile-empty-card {
+    border: 2px solid #171717 !important;
+}
+
+/* Personal Information and Log Out bars */
+.profile-menu-item {
+    border: 2px solid #171717 !important;
+}
+
+/* Keep section containers without added outlines */
+.profile-page > .profile-section {
+    border: none !important;
+}
+
+/* =================================
+   VYLOOP REDESIGNED FEED
+================================= */
+
+.feed-page {
+    min-height: 100vh;
+    padding-bottom: 115px;
+    background: #F7F6F3;
+    color: #1D1D1B;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.feed-page .feed-header {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px 24px 20px;
+}
+
+.feed-page .feed-header h1 {
+    margin: 0 0 7px;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.feed-page .feed-header p {
+    margin: 0;
+    color: #777773;
+    font-size: 14px;
+}
+
+.feed-page .feed-content {
+    max-width: 600px;
+    margin: auto;
+    padding: 0 20px 35px;
+}
+
+/* Profile circles */
+
+.feed-profiles-section {
+    margin: 10px 0 28px;
+}
+
+.feed-profiles {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+    scrollbar-width: none;
+}
+
+.feed-profiles::-webkit-scrollbar {
+    display: none;
+}
+
+.feed-profile-item {
+    flex: 0 0 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.feed-profile-circle {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #1F5C46;
+    border-radius: 50%;
+    padding: 3px;
+    background: #FFFFFF;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.feed-profile-circle img,
+.feed-own-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.feed-own-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8EDE9;
+    color: #1F5C46;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.feed-add-profile {
+    cursor: pointer;
+}
+
+.feed-add-badge {
+    position: absolute;
+    right: -3px;
+    bottom: 0;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #1F5C46;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.feed-profile-label {
+    font-size: 11px;
+    color: #555B56;
+    text-align: center;
+    white-space: nowrap;
+    max-width: 75px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.feed-remove-friend {
+    border: none;
+    background: transparent;
+    color: #777773;
+    font-size: 10px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+/* Search panel */
+
+.feed-search-panel {
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.feed-search-panel[hidden] {
+    display: none;
+}
+
+.feed-search-panel h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+}
+
+.feed-search-row {
+    display: flex;
+    gap: 9px;
+}
+
+.feed-search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #DADDD8;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.feed-search-row button {
+    padding: 0 16px;
+    border: none;
+    border-radius: 9px;
+    background: #1F5C46;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.feed-search-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEEEEA;
+}
+
+.feed-search-result button {
+    background: #1F5C46;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    cursor: pointer;
+}
+
+/* Section headings */
+
+.feed-section-heading {
+    margin-bottom: 14px;
+}
+
+.feed-section-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #20231F;
+}
+
+/* Notifications */
+
+.feed-notifications-section {
+    margin-bottom: 30px;
+}
+
+.feed-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E8E7E1;
+    border-radius: 13px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.feed-notification-avatar {
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8EDE9;
+    color: #1F5C46;
+    font-weight: 700;
+}
+
+.feed-notification-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #383D39;
+}
+
+.feed-notification-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.feed-notification-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.feed-accept-button {
+    background: #238B50;
+    color: #FFFFFF;
+}
+
+.feed-reject-button {
+    background: #F0F0EC;
+    color: #555B56;
+}
+
+.feed-empty-notifications {
+    padding: 17px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #777773;
+    font-size: 13px;
+}
+
+/* Activity posts */
+
+.feed-activity-section {
+    margin-bottom: 25px;
+}
+
+.feed-empty-posts {
+    background: #FFFFFF;
+    border: 1px solid #E8E7E1;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.feed-empty-posts h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #252B27;
+}
+
+.feed-empty-posts p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777773;
+}
+
+.feed-message {
+    margin: 8px 2px;
+    font-size: 12px;
+    color: #1F5C46;
+}
+
+@media (max-width: 480px) {
+    .feed-page .feed-header {
+        padding: 25px 20px 18px;
+    }
+
+    .feed-page .feed-content {
+        padding: 0 16px 30px;
+    }
+
+    .feed-profiles {
+        gap: 14px;
+    }
+}
+/* Feed header and streak counter */
+
+.feed-page .feed-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.feed-streak {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border-radius: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.feed-streak-icon {
+    font-size: 21px;
+}
+
+/* Collapsible notifications */
+
+.feed-notifications-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 2px;
+    margin-bottom: 12px;
+    border: none;
+    background: transparent;
+    color: #20231F;
+    text-align: left;
+    font-size: 19px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.feed-notification-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #238B50;
+}
+
+.feed-notification-indicator[hidden] {
+    display: none;
+}
+
+.feed-notification-chevron {
+    margin-left: auto;
+    font-size: 23px;
+    transition: transform 0.2s ease;
+}
+
+.feed-notifications-toggle[aria-expanded="true"]
+.feed-notification-chevron {
+    transform: rotate(180deg);
+}
+
+/* Notifications without individual white cards */
+
+.feed-notification {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid #E5E5DF !important;
+    padding: 13px 2px !important;
+    margin: 0 !important;
+}
+
+.feed-empty-notifications {
+    background: transparent !important;
+    padding: 12px 2px !important;
+    color: #777773;
+}
+
+#notificationsContent[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   VYLOOP FEED - UPDATED DESIGN
+========================================== */
+
+.feed-page {
+    min-height: 100vh;
+    padding-bottom: 115px;
+    background: #F7F6F3;
+    color: #20231F;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.feed-page .feed-header {
+    max-width: 650px;
+    margin: auto;
+    padding: 28px 24px 20px;
+}
+
+.feed-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.feed-header h1 {
+    margin: 0 0 7px;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.feed-header p {
+    margin: 0;
+    color: #777773;
+    font-size: 14px;
+}
+
+.feed-streak {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.feed-streak span:first-child {
+    font-size: 21px;
+}
+
+.feed-content {
+    max-width: 650px;
+    margin: auto;
+    padding: 0 20px 35px;
+}
+
+/* Profile circles */
+
+.feed-profiles-section {
+    margin: 8px 0 25px;
+}
+
+.feed-profiles {
+    display: flex;
+    align-items: flex-start;
+    gap: 19px;
+    overflow-x: auto;
+    padding: 6px 3px 12px;
+    scrollbar-width: none;
+}
+
+.feed-profiles::-webkit-scrollbar {
+    display: none;
+}
+
+.feed-profile-item {
+    flex: 0 0 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.feed-profile-circle {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    border: 2px solid #1F5C46;
+    border-radius: 50%;
+    padding: 3px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.feed-profile-circle img,
+.feed-own-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.feed-own-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8EDE9;
+    color: #1F5C46;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.feed-add-profile {
+    cursor: pointer;
+}
+
+.feed-add-badge {
+    position: absolute;
+    right: -4px;
+    bottom: 0;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #1F5C46;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.feed-profile-label {
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    text-align: center;
+    color: #555B56;
+}
+
+.feed-remove-friend {
+    border: none;
+    background: transparent;
+    color: #777773;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Friend search */
+
+.feed-search-panel {
+    padding: 18px;
+    margin-bottom: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 15px;
+}
+
+.feed-search-panel[hidden] {
+    display: none;
+}
+
+.feed-search-panel h2 {
+    margin: 0 0 13px;
+    font-size: 17px;
+}
+
+.feed-search-row {
+    display: flex;
+    gap: 9px;
+}
+
+.feed-search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #DADDD8;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.feed-search-row button,
+.feed-search-result button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    background: #1F5C46;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.feed-search-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEEEEA;
+    font-size: 14px;
+}
+
+/* Notifications */
+
+.feed-notifications-section {
+    margin: 15px 0 30px;
+}
+
+.feed-notifications-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 2px;
+    border: none;
+    background: transparent;
+    color: #20231F;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.feed-notification-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #238B50;
+}
+
+.feed-notification-indicator[hidden] {
+    display: none;
+}
+
+.feed-notification-chevron {
+    margin-left: auto;
+    font-size: 23px;
+    transition: transform 0.2s ease;
+}
+
+.feed-notifications-toggle[aria-expanded="true"]
+.feed-notification-chevron {
+    transform: rotate(180deg);
+}
+
+#notificationsContent[hidden] {
+    display: none;
+}
+
+/* No individual notification cards */
+
+.feed-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 2px;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #E5E5DF;
+    border-radius: 0;
+}
+
+.feed-notification-avatar {
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8EDE9;
+    color: #1F5C46;
+    font-weight: 700;
+}
+
+.feed-notification-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #383D39;
+}
+
+.feed-notification-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.feed-notification-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.feed-accept-button {
+    background: #238B50;
+    color: #FFFFFF;
+}
+
+.feed-reject-button {
+    background: #ECEDE9;
+    color: #555B56;
+}
+
+.feed-empty-notifications {
+    padding: 12px 2px;
+    background: transparent;
+    color: #777773;
+    font-size: 13px;
+}
+
+/* Activity */
+
+.feed-activity-section {
+    margin-bottom: 30px;
+}
+
+.feed-section-heading h2 {
+    margin: 0 0 15px;
+    font-size: 19px;
+}
+
+.feed-empty-posts {
+    padding: 30px 20px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #E8E7E1;
+    border-radius: 15px;
+}
+
+.feed-empty-posts h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.feed-empty-posts p {
+    margin: 0;
+    color: #777773;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.feed-message {
+    margin: 8px 2px;
+    font-size: 12px;
+    color: #1F5C46;
+}
+
+@media (max-width: 480px) {
+    .feed-page .feed-header {
+        padding: 24px 18px 18px;
+    }
+
+    .feed-content {
+        padding: 0 16px 30px;
+    }
+
+    .feed-profiles {
+        gap: 14px;
+    }
+}
+#cameraContainer {
+    width: 100%;
+    margin: 16px 0;
+}
+
+#cameraPreview {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    background: #111;
+    border-radius: 14px;
+}
+
+#cameraContainer[hidden],
+#retakePhotoButton[hidden] {
+    display: none;
+}
+
+#retakePhotoButton {
+    margin: 12px 0;
+}
+
+#photoPreview img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+/* ===== VYLOOP FEED POSTS ===== */
+
+.feed-post-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.feed-post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.feed-post-author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.feed-post-author strong {
+    font-size: 14px;
+    color: #202020;
+}
+
+.feed-post-date {
+    font-size: 12px;
+    color: #888888;
+}
+
+.feed-delete-button {
+    border: none;
+    background: transparent;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.feed-post-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f0f0f0;
+}
+
+.feed-post-caption {
+    margin: 12px 0;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.feed-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.feed-like-button,
+.feed-comments-toggle {
+    border: none;
+    background: transparent;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.feed-like-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.feed-comments-container {
+    border-top: 1px solid #eeeeee;
+    padding-top: 12px;
+}
+
+.feed-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.feed-comment {
+    font-size: 13px;
+    color: #444444;
+    overflow-wrap: anywhere;
+}
+
+.feed-comment strong {
+    color: #222222;
+}
+
+.feed-comment-form {
+    display: flex;
+    gap: 8px;
+}
+
+.feed-comment-form input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 10px 13px;
+    outline: none;
+}
+
+.feed-comment-form button {
+    border: none;
+    border-radius: 20px;
+    padding: 0 16px;
+    background: #222222;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.feed-comment-form button:disabled {
+    opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+    .feed-post-card {
+        padding: 10px;
+    }
+
+    .feed-post-image {
+        aspect-ratio: 3 / 2;
+    }
+}
+
+/* Feed posts: one below another */
+#activityFeed {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+}
+
+#activityFeed .feed-post-card {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+#activityFeed .feed-post-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+}
+
+
+.feed-photo-group {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.feed-photo-group-heading {
+    margin-bottom: 12px;
+}
+
+
+.feed-photo-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+.feed-photo-row .feed-post-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+}
+
+.feed-post-image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.feed-post-image-wrapper .feed-post-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.feed-photo-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.feed-photo-prev {
+    left: 0;
+}
+
+.feed-photo-next {
+    right: 0;
+}
+
+.feed-photo-nav:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+
+/* SHARE PAGE - AUDIENCE SELECTION FIX */
+
+.share-page .audience-option {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Keep radio controls usable */
+.share-page .audience-option input {
+    display: inline-block !important;
+    width: 17px;
+    height: 17px;
+    accent-color: #1F5C46;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Selected audience */
+.share-page .audience-option:has(input:checked) {
+    background: #1F5C46;
+    border-color: #1F5C46;
+}
+
+.share-page .audience-option:has(input:checked) strong {
+    color: #FFFFFF;
+}
+
+/* Friend selection visibility */
+.share-page #friendPicker[hidden] {
+    display: none !important;
+}
+
+.share-page #friendPicker:not([hidden]) {
+    display: block !important;
+    margin-top: 18px;
+    padding: 16px;
+    background: #F7F6F3;
+    border-radius: 12px;
+}
+
+.share-page #shareFriendList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.share-page .share-friend-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E2E7E3;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.share-page .share-friend-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: #1F5C46;
+}
+
+.share-page .share-friend-option span {
+    color: #222222;
+    font-size: 14px;
+}
+
+/* =====================================
+   VYLOOP FEED - PERFECT PROFILE CIRCLES
+===================================== */
+
+/* Profile circles */
+.feed-profile-circle {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+/* Your own avatar */
+.feed-own-avatar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+/* All profile images */
+.feed-avatar-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 50%;
+}
+
+/* Your profile Add Friend button */
+.feed-add-profile {
+    overflow: visible;
+}
+
+/* Keep the actual photo circular */
+.feed-add-profile .feed-own-avatar {
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+/* Plus badge stays above the photo */
+.feed-add-badge {
+    position: absolute;
+    z-index: 5;
+}
+
+/* Friends' profile circles */
+.feed-profile-item > .feed-profile-circle:not(.feed-add-profile) {
+    overflow: hidden;
+    border-radius: 50%;
+}

@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYLOOP - Share</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="vyloop-home share-page">
+
+        <header class="share-header">
+            <h1>Share</h1>
+            <p>Share your progress and achievements with friends</p>
+        </header>
+
+        <main class="share-content">
+
+            <section class="share-photo-card">
+                <h2>Share a Photo</h2>
+
+                <div class="photo-actions">
+                    <button type="button" id="takePhotoButton">📷 Open Camera</button>
+                    <button type="button" id="uploadPhotoButton">↑ Upload Photo</button>
+                </div>
+
+                <div id="cameraContainer" hidden>
+                    <video id="cameraPreview" autoplay playsinline muted></video>
+                    <div class="photo-actions">
+                        <button type="button" id="capturePhotoButton">Capture Photo</button>
+                        <button type="button" id="closeCameraButton">Close Camera</button>
+                    </div>
+                </div>
+
+                <input type="file" id="photoInput" accept="image/*" hidden>
+                <canvas id="photoCanvas" hidden></canvas>
+
+                <div class="photo-preview" id="photoPreview">
+                    <span>📷</span>
+                    <p>Your photo preview will appear here</p>
+                </div>
+
+                <button type="button" id="retakePhotoButton" hidden>
+                    Retake / Choose Another Photo
+                </button>
+
+                <label for="shareCaption">Caption</label>
+                <textarea
+                    id="shareCaption"
+                    placeholder="Write something about your progress..."
+                    maxlength="500"
+                ></textarea>
+            </section>
+
+            <section class="share-audience-card">
+                <h2>Share With</h2>
+
+                <label class="audience-option">
+                    <input type="radio" name="shareAudience" value="all" checked>
+                    <span>
+                        <strong>All friends</strong>
+                        <small>Share with all your friends</small>
+                    </span>
+                </label>
+
+                <label class="audience-option">
+                    <input type="radio" name="shareAudience" value="choose">
+                    <span>
+                        <strong>Choose friends</strong>
+                        <small>Select who can see your post</small>
+                    </span>
+                </label>
+
+                <!-- Friend selection area -->
+                <div id="friendPicker" hidden>
+                    <h3>Select Friends</h3>
+                    <p>Choose which friends can see this post.</p>
+
+                    <div id="shareFriendList">
+                        <p>Loading friends...</p>
+                    </div>
+
+                    <p id="selectedFriendsCount">0 friends selected</p>
+                </div>
+
+                <p id="shareMessage" role="status" aria-live="polite"></p>
+
+                <button type="button" id="shareButton" class="share-submit-button">
+                    Share
+                </button>
+            </section>
+        </main>
+
+        <nav class="app-bottom-nav">
+            <a href="home.html" class="nav-item" data-page="home">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>
+                <span>Home</span>
+            </a>
+            <a href="goals.html" class="nav-item" data-page="task">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V8M9 2h6M12 5V2"/></svg>
+                <span>Task</span>
+            </a>
+            <a href="share.html" class="nav-item share-nav-item" data-page="share">
+                <span class="share-nav-circle">
+                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <span>Share</span>
+            </a>
+            <a href="feed.html" class="nav-item" data-page="feed">
+                <svg viewBox="0 0 24 24" class="feed-nav-icon"><path d="M3 5h18M3 12h14M3 19h9"/></svg>
+                <span>Feed</span>
+            </a>
+            <a href="profile.html" class="nav-item" data-page="profile">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8"/></svg>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="api.js"></script>
+<script src="js/share.js"></script>
+</body>
+</html>

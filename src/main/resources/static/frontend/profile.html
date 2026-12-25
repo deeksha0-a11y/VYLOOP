@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYLOOP - Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/edit-profile.css">
+
+    <style>
+        .settings-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            overflow-y: auto;
+            background: #F7F6F3;
+            padding: 20px 16px 100px;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .settings-header button {
+            border: 0;
+            background: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .settings-header h2 {
+            margin: 0;
+        }
+
+        .settings-card {
+            background: white;
+            border: 2px solid #000;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 18px;
+        }
+
+        .settings-card h3 {
+            margin: 0 0 13px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .settings-row:last-child {
+            border-bottom: 0;
+        }
+
+        .settings-row p {
+            margin: 4px 0 0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .settings-switch {
+            width: 45px;
+            height: 25px;
+            accent-color: #1F5C46;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .settings-info {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .settings-terms h4 {
+            margin: 16px 0 5px;
+            color: #1F5C46;
+        }
+
+        .settings-terms p {
+            margin: 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .settings-version {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .settings-message {
+            color: #1F5C46;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="vyloop-home profile-page">
+
+    <header class="profile-header">
+        <h2>My Profile</h2>
+        <button class="profile-settings-btn" id="settingsButton"
+                type="button" aria-label="Open settings">⚙</button>
+    </header>
+
+    <section class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">
+            <span id="profileAvatarInitial">U</span>
+            <img id="profilePicturePreview" src=""
+                 alt="Profile picture" hidden>
+        </div>
+
+        <h2 id="profileName">Your Name</h2>
+        <p id="profileEmail">your@email.com</p>
+        <p class="profile-bio" id="profileBio">
+            Add a little introduction about yourself.
+        </p>
+
+        <button class="profile-edit-btn" id="editProfileButton"
+                type="button">Edit Profile</button>
+    </section>
+
+    <section class="profile-stats">
+        <div class="profile-stat-card">
+            <h3 id="profilePoints">--</h3>
+            <p>Points</p>
+        </div>
+        <div class="profile-stat-card">
+            <h3 id="profileStreak">--</h3>
+            <p>Day Streak</p>
+        </div>
+        <div class="profile-stat-card">
+            <h3 id="profileGoals">--</h3>
+            <p>Goals</p>
+        </div>
+    </section>
+
+    <section class="profile-section">
+        <div class="profile-section-heading">
+            <h3>Scratch Cards</h3>
+        </div>
+        <p id="scratchCardsStatus" class="scratch-cards-status"
+           role="status" aria-live="polite">Loading scratch cards...</p>
+        <div id="scratchCardsGrid" class="scratch-cards-grid"></div>
+        <p class="scratch-cards-note">
+            
+        </p>
+    </section>
+
+    <section class="profile-section">
+        <h3>Account Settings</h3>
+
+        <button class="profile-menu-item" id="accountSettingsButton"
+                type="button">
+            <span>Personal Information</span><span>›</span>
+        </button>
+
+        <button class="profile-menu-item" id="openSettingsMenuButton"
+                type="button">
+            <span>Settings & Privacy</span><span>›</span>
+        </button>
+
+        <button class="profile-menu-item" id="logoutButton"
+                type="button">
+            <span>Log Out</span><span>›</span>
+        </button>
+    </section>
+</main>
+
+
+<!-- SETTINGS SCREEN -->
+<div id="settingsPanel" class="settings-screen" hidden>
+
+    <header class="settings-header">
+        <button type="button" id="closeSettingsButton"
+                aria-label="Back to profile">←</button>
+        <h2>Settings</h2>
+    </header>
+
+    <section class="settings-card">
+        <h3>Account Information</h3>
+
+        <div class="settings-row">
+            <div>
+                <strong>Username</strong>
+                <p id="settingsUsername">Loading...</p>
+            </div>
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Email address</strong>
+                <p id="settingsEmail">Loading...</p>
+            </div>
+        </div>
+
+        <button class="profile-menu-item" id="settingsEditProfileButton"
+                type="button">
+            <span>Edit Personal Information</span><span>›</span>
+        </button>
+    </section>
+
+    <section class="settings-card">
+        <h3>Notification Preferences</h3>
+        <p class="settings-info">
+            Choose which notification preferences you want to keep enabled
+            on this device.
+        </p>
+
+        <div class="settings-row">
+            <div>
+                <strong>Reminder notifications</strong>
+                <p>Preferences for your reminders.</p>
+            </div>
+            <input class="settings-switch" type="checkbox"
+                   id="reminderNotifications">
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Friend activity</strong>
+                <p>Preferences for friend-related activity.</p>
+            </div>
+            <input class="settings-switch" type="checkbox"
+                   id="friendNotifications">
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <strong>Post activity</strong>
+                <p>Preferences for likes and comments.</p>
+            </div>
+            <input class="settings-switch" type="checkbox"
+                   id="postNotifications">
+        </div>
+
+        <p id="settingsSaveMessage" class="settings-message"
+           aria-live="polite"></p>
+    </section>
+
+    <section class="settings-card">
+        <h3>Privacy Information</h3>
+
+        <p class="settings-info">
+            Your VYLOOP account information is associated with your account.
+            Your username, profile picture and bio are displayed on your
+            profile.
+        </p>
+
+        <p class="settings-info">
+            Posts shared with all friends are intended for your accepted
+            friends. Posts shared with selected friends are intended for
+            the friends you select.
+        </p>
+
+        <p class="settings-info">
+            Keep your login details private. Do not share passwords or
+            verification information with other users.
+        </p>
+
+        <p class="settings-info">
+            Avoid posting private information such as your home address,
+            phone number, passwords or other sensitive details.
+        </p>
+    </section>
+
+    <section class="settings-card settings-terms">
+        <h3>VYLOOP Terms & Conditions</h3>
+
+        <p class="settings-info">
+            These terms describe the basic rules for using VYLOOP.
+            By creating an account or using the app, users agree to follow
+            these rules.
+        </p>
+
+        <h4>1. Account Responsibility</h4>
+        <p>Users must provide accurate account information and keep their
+            login credentials secure. Users are responsible for activity
+            performed through their accounts.</p>
+
+        <h4>2. Appropriate Use</h4>
+        <p>VYLOOP is designed to support habits, goals, reminders and
+            positive social progress. Users must not use the app to harass,
+            threaten, bully, impersonate or harm others.</p>
+
+        <h4>3. Photos and Posts</h4>
+        <p>Users should only upload photos and content they have the right
+            to share. Do not upload unlawful, abusive, misleading or
+            privacy-violating content. Users remain responsible for the
+            content they post.</p>
+
+        <h4>4. Friends and Sharing</h4>
+        <p>Users should send friend requests only to people they know or
+            have a legitimate reason to connect with. Check the audience
+            selected before sharing a post.</p>
+
+        <h4>5. Points, Streaks and Goals</h4>
+        <p>Points and streaks are in-app progress features. They are not
+            money, financial rewards or guaranteed prizes. VYLOOP may update
+            how these features work as the app develops.</p>
+
+        <h4>6. Respect and Safety</h4>
+        <p>Users must respect other people's privacy and boundaries.
+            Do not share another person's photos or personal information
+            without permission.</p>
+
+        <h4>7. Account Restrictions</h4>
+        <p>Accounts involved in misuse, abusive behaviour or violations
+            of these terms may be restricted or suspended, subject to the
+            app's applicable policies and processes.</p>
+
+        <h4>8. Service Changes</h4>
+        <p>Features may be improved, changed or temporarily unavailable
+            as VYLOOP is developed. We will aim to keep users informed of
+            important changes.</p>
+
+        <h4>9. Contact and Questions</h4>
+        <p>For questions or concerns about these terms, contact the
+            VYLOOP app team through its designated support channel.</p>
+
+        <h4>10. Updates to These Terms</h4>
+        <p>These terms may be updated as VYLOOP grows. The latest version
+            should be made available to users within the app.</p>
+
+        <p class="settings-info">
+            <strong>Note:</strong> These are initial app terms for the
+            VYLOOP project, not a complete legal agreement. Have them
+            reviewed for applicable laws and your final launch requirements
+            before publishing the app.
+        </p>
+    </section>
+
+    <section class="settings-card">
+        <h3>Account</h3>
+        <button class="profile-menu-item" id="settingsLogoutButton"
+                type="button">
+            <span>Log Out</span><span>›</span>
+        </button>
+    </section>
+
+    <p class="settings-version">VYLOOP · Version 1.0</p>
+</div>
+
+
+<!-- EDIT PROFILE SCREEN -->
+<div id="editProfilePanel" class="edit-profile-screen" hidden>
+
+    <header class="edit-profile-header">
+        <button type="button" id="closeEditProfileButton"
+                class="edit-back-btn" aria-label="Close edit profile">←</button>
+        <h2>Edit Profile</h2>
+        <span></span>
+    </header>
+
+    <div class="edit-profile-content">
+
+        <section class="edit-picture-section">
+            <div class="edit-profile-avatar">
+                <img id="editProfileImage" src=""
+                     alt="Profile picture" hidden>
+                <span id="editProfileInitial">U</span>
+            </div>
+
+            <button type="button" id="chooseProfilePictureButton"
+                    class="change-picture-btn">Change Picture</button>
+
+            <input type="file" id="profilePictureInput"
+                   accept="image/jpeg,image/png" hidden>
+
+            <div class="picture-actions">
+                <button type="button" id="saveProfilePictureButton" hidden>
+                    Save Photo
+                </button>
+                <button type="button" id="removeProfilePictureButton">
+                    Remove Photo
+                </button>
+            </div>
+
+            <p id="profilePictureMessage" aria-live="polite"></p>
+        </section>
+
+        <form id="editProfileForm">
+            <div class="edit-form-group">
+                <label for="editUsername">Username</label>
+                <input type="text" id="editUsername"
+                       placeholder="Enter your username" required>
+            </div>
+
+            <div class="edit-form-group">
+                <label for="editEmail">Email ID</label>
+                <input type="email" id="editEmail"
+                       placeholder="Your email address" readonly>
+            </div>
+
+            <div class="edit-form-group">
+                <label for="editBio">Bio</label>
+                <textarea id="editBio" rows="3"
+                          placeholder="Write something about yourself"></textarea>
+            </div>
+
+            <button type="submit" id="updateProfileButton"
+                    class="edit-profile-update-btn">Update</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="app-bottom-nav">
+    <a href="home.html" class="nav-item" data-page="home">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3Z"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="goals.html" class="nav-item" data-page="task">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 13V8M9 2h6M12 5V2"/>
+        </svg>
+        <span>Task</span>
+    </a>
+
+    <a href="share.html" class="nav-item share-nav-item" data-page="share">
+        <span class="share-nav-circle">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </span>
+        <span>Share</span>
+    </a>
+
+    <a href="feed.html" class="nav-item" data-page="feed">
+        <svg viewBox="0 0 24 24" class="feed-nav-icon">
+            <path d="M3 5h18M3 12h14M3 19h9"/>
+        </svg>
+        <span>Feed</span>
+    </a>
+
+    <a href="profile.html" class="nav-item active" data-page="profile">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="9" r="3"/>
+            <path d="M6.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8"/>
+        </svg>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="api.js"></script>
+<script src="js/scratch-cards.js"></script>
+<script src="js/profile.js"></script>
+
+</body>
+</html>

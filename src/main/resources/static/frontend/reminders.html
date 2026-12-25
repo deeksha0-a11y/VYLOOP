@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyloop - My Goals</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <header class="top-bar">
+            <div class="logo">VYLOOP</div>
+            <div class="profile-icon">S</div>
+        </header>
+
+        <section class="welcome">
+            <p>Your journey starts here 🎯</p>
+            <h1>My Goals</h1>
+            <p class="subtitle">Set goals. Stay focused. Achieve more.</p>
+        </section>
+
+        <section class="progress-card">
+            <h3>Your Goal Progress</h3>
+            <h1>0%</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:0%;"></div>
+            </div>
+            <p>Every achievement starts with a goal.</p>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Your Goals</h2>
+
+            <div id="goalsList">
+                <div class="activity-card" id="emptyMessage">
+                    <span>🚀</span>
+                    <h3>No goals added yet</h3>
+                    <p>Start by creating your first goal!</p>
+                </div>
+            </div>
+
+            <button class="add-goal-btn" onclick="showGoalForm()">
+                + Add New Goal
+            </button>
+
+            <div class="activity-card" id="goalForm"
+                 style="display:none; margin-top:20px;">
+
+                <h3>Create Your Goal</h3>
+
+                <label>Goal Name</label>
+                <input type="text" id="goalName"
+                       placeholder="Example: Learn Python">
+
+                <label>Target Date</label>
+                <input type="date" id="goalDate">
+
+                <label>Description</label>
+                <input type="text" id="goalDescription"
+                       placeholder="Describe your goal">
+
+                <button class="add-goal-btn" onclick="saveGoal()">
+                    Save Goal
+                </button>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="home.html">🏠 Home</a>
+            <a href="goals.html" class="active">🎯 Goals</a>
+            <a href="reminders.html">⏰ Reminders</a>
+            <a href="#">👤 Profile</a>
+        </nav>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+

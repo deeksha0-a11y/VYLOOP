@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYLOOP - Feed</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="vyloop-home feed-page">
+
+    <header class="feed-header">
+        <div class="feed-header-row">
+            <div>
+                <h1>Feed</h1>
+                <p>Stay connected. Grow together.</p>
+            </div>
+
+            <div class="feed-streak">
+                <span>🔥</span>
+                <span id="feedStreakCount">--</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="feed-content">
+
+        <!-- Profile circles -->
+        <section class="feed-profiles-section">
+            <div class="feed-profiles" id="friendsList">
+
+                <div class="feed-profile-item">
+                    <button type="button"
+                            id="addFriendButton"
+                            class="feed-profile-circle feed-add-profile"
+                            aria-label="Find friends">
+                        <span class="feed-own-avatar" id="ownAvatar">Y</span>
+                        <span class="feed-add-badge">+</span>
+                    </button>
+                    <span class="feed-profile-label">Your profile</span>
+                </div>
+
+            </div>
+
+            <p id="friendMessage" class="feed-message" role="status"></p>
+        </section>
+
+        <!-- Find friends panel -->
+        <section class="feed-search-panel" id="friendSearchPanel" hidden>
+            <h2>Find friends</h2>
+
+            <div class="feed-search-row">
+                <input type="search"
+                       id="friendSearchInput"
+                       placeholder="Search by name"
+                       maxlength="100">
+
+                <button type="button" id="friendSearchButton">
+                    Search
+                </button>
+            </div>
+
+            <div id="friendSearchResults"></div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="feed-notifications-section">
+
+            <button type="button"
+                    class="feed-notifications-toggle"
+                    id="notificationsToggle"
+                    aria-expanded="false"
+                    aria-controls="notificationsContent">
+
+                <span>Notifications</span>
+
+                <span class="feed-notification-indicator"
+                      id="notificationDot"
+                      hidden></span>
+
+                <span class="feed-notification-chevron">⌄</span>
+            </button>
+
+            <div id="notificationsContent" hidden>
+                <div id="incomingNotifications"></div>
+                <div id="outgoingNotifications"></div>
+            </div>
+
+        </section>
+
+        <!-- Activity feed -->
+        <section class="feed-activity-section">
+            <div class="feed-section-heading">
+                <h2>Friends' posts & your activity</h2>
+            </div>
+
+            <div id="activityFeed">
+                <div class="feed-empty-posts">
+                    <h3>Your feed starts here</h3>
+                    <p>
+                        Posts shared by you and your friends will appear here.
+                    </p>
+                </div>
+            </div>
+            <button type="button" id="loadMorePostsButton" hidden>
+                Load more posts
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Bottom navigation -->
+    <nav class="app-bottom-nav">
+
+        <a href="home.html" class="nav-item" data-page="home">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3Z"/>
+            </svg>
+            <span>Home</span>
+        </a>
+
+        <a href="goals.html" class="nav-item" data-page="task">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="13" r="8"/>
+                <path d="M12 13V8M9 2h6M12 5V2"/>
+            </svg>
+            <span>Task</span>
+        </a>
+
+        <a href="share.html" class="nav-item share-nav-item" data-page="share">
+            <span class="share-nav-circle">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </span>
+            <span>Share</span>
+        </a>
+
+        <a href="feed.html" class="nav-item active" data-page="feed">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 5h18M3 12h14M3 19h9"/>
+            </svg>
+            <span>Feed</span>
+        </a>
+
+        <a href="profile.html" class="nav-item" data-page="profile">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="9" r="3"/>
+                <path d="M6.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8"/>
+            </svg>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</div>
+
+<script src="api.js"></script>
+<script src="js/feed.js"></script>
+
+</body>
+</html>

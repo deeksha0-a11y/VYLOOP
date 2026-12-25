@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYLOOP - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<main class="vyloop-home">
+
+    <header class="home-welcome">
+        <div>
+            <p class="home-date" id="currentDate">Loading date...</p>
+            <h1>Hello, <span id="userName">User</span></h1>
+        </div>
+
+        <button class="notification-bell" id="notificationBell"
+                type="button" aria-label="Open notifications">
+            <svg viewBox="0 0 24 24" width="24" height="24"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+            <span id="notificationBadge" hidden>0</span>
+        </button>
+    </header>
+
+    <section class="notification-panel" id="notificationPanel" hidden>
+        <div class="notification-panel-heading">
+            <h2>Notifications</h2>
+
+            <div>
+                <button type="button" id="enableNotifications">
+                    Enable Notifications
+                </button>
+
+                <button type="button" id="closeNotifications"
+                        aria-label="Close notifications">✕</button>
+            </div>
+        </div>
+        <div id="notificationList">
+            <p>Loading notifications...</p>
+        </div>
+        <button type="button" id="loadMoreNotificationsButton" hidden>
+            Load older notifications
+        </button>
+    </section>
+
+    <section class="home-card today-card">
+        <div class="home-card-heading">
+            <span class="home-eyebrow">TODAY</span>
+            <span id="goalProgressSummary">Loading progress...</span>
+        </div>
+        <div class="home-progress-track">
+            <div class="home-progress-fill" id="goalProgressFill"
+                 style="width: 0%;"></div>
+        </div>
+        <p id="goalProgressMessage">Loading your goal progress...</p>
+        <span id="goalCompletionPercentage" hidden>0%</span>
+    </section>
+
+    <section class="home-metrics">
+        <article class="home-card metric-card">
+            <p class="home-eyebrow">🔥 STREAK</p>
+            <h2 id="socialStreak">0</h2>
+            <p>Achievement sharing streak</p>
+        </article>
+
+        <article class="home-card metric-card">
+            <p class="home-eyebrow">🪙 POINTS</p>
+            <h2 id="userPoints">0</h2>
+            <p>Total earned points</p>
+        </article>
+    </section>
+
+    <!-- TASK STATUS -->
+    <section class="home-section">
+        <h2 class="home-eyebrow">YOUR TASK STATUS</h2>
+        <div id="homeTaskStatusList" class="home-task-status-list">
+            <p>Loading task status...</p>
+        </div>
+    </section>
+
+    <!-- ACTIVE TASKS -->
+    <section class="home-section">
+        <h2 class="home-eyebrow">
+            UPCOMING, PENDING & OVERDUE TASKS
+        </h2>
+        <div id="activeTaskList">
+            <p>Loading active tasks...</p>
+        </div>
+    </section>
+
+    <!-- RECENTLY COMPLETED -->
+    <section class="home-section">
+        <h2 class="home-eyebrow">RECENTLY COMPLETED</h2>
+        <div id="recentActivityList" class="recent-activity-list">
+            <p>Completed activities will appear here.</p>
+        </div>
+    </section>
+
+    <div hidden>
+        <span id="totalGoals">0</span>
+        <span id="completedGoals">0</span>
+        <span id="inProgressGoals">0</span>
+        <span id="notStartedGoals">0</span>
+    </div>
+
+</main>
+
+<nav class="app-bottom-nav">
+    <a href="home.html" class="nav-item" data-page="home">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3Z"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="goals.html" class="nav-item" data-page="task">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 13V8M9 2h6M12 5V2"/>
+        </svg>
+        <span>Task</span>
+    </a>
+
+    <a href="share.html" class="nav-item share-nav-item" data-page="share">
+        <span class="share-nav-circle">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </span>
+        <span>Share</span>
+    </a>
+
+    <a href="feed.html" class="nav-item" data-page="feed">
+        <svg viewBox="0 0 24 24" class="feed-nav-icon">
+            <path d="M3 5h18M3 12h14M3 19h9"/>
+        </svg>
+        <span>Feed</span>
+    </a>
+
+    <a href="profile.html" class="nav-item" data-page="profile">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="9" r="3"/>
+            <path d="M6.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8"/>
+        </svg>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="api.js"></script>
+<script src="dashboard.js"></script>
+<script src="js/notifications.js"></script>
+
+<script type="module" src="firebase-messaging.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dateElement = document.getElementById("currentDate");
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
+});
+</script>
+
+</body>
+</html>
