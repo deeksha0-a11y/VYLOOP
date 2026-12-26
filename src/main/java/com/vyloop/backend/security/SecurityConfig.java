@@ -49,6 +49,13 @@ public class SecurityConfig {
                     "/",
                     "/index.html",
                     "/login.html",
+
+                    // Scratch card frontend files
+                    "/frontend/scratch-cards.html",
+                    "/frontend/scratch-cards.css",
+                    "/frontend/scratch-cards.js",
+
+                    // Other frontend resources
                     "/frontend",
                     "/frontend/**",
                     "/css/**",
@@ -58,9 +65,13 @@ public class SecurityConfig {
                     "/fonts/**",
                     "/favicon.ico",
                     "/.well-known/**",
-                    "/error",
-                     "/api/auth/forgot-password",
-                     "/api/auth/reset-password"
+                    "/error"
+                ).permitAll()
+
+                // Public password recovery
+                .requestMatchers(
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password"
                 ).permitAll()
 
                 // Swagger
@@ -85,7 +96,7 @@ public class SecurityConfig {
                 // Admin endpoints
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                // All other API endpoints require authentication
+                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
 

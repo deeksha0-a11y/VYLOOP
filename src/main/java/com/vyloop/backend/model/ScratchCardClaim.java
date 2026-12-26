@@ -35,7 +35,7 @@ public class ScratchCardClaim {
     @JoinColumn(name = "coupon_id", nullable = false)
     private ScratchCoupon coupon;
 
-    @Column(nullable = false, unique = true, length = 64)
+    @Column(nullable = false, length = 64)
     private String couponCode;
 
     @Column(nullable = false)

@@ -1,3 +1,4 @@
+
 package com.vyloop.backend.dto;
 
 import java.time.LocalDateTime;
@@ -11,5 +12,10 @@ public record ScratchCardResponse(
         String rewardDescription,
         Integer rewardPoints,
         String couponCode,
-        LocalDateTime scratchedAt) {
+        LocalDateTime scratchedAt,
+        String productName,
+        String productUrl,
+        String productImageUrl,
+        Integer milestonePoints
+) {
 }

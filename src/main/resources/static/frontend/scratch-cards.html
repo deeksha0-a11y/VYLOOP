@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYLOOP | Scratch Cards</title>
+  <link rel="stylesheet" href="scratch-cards.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="back-link" href="profile.html" aria-label="Back to profile">←</a>
+      <a class="brand" href="home.html">VYLOOP</a>
+      <a class="help-link" href="#how-it-works">How it works</a>
+    </header>
+
+    <main class="main-content">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">A LITTLE REWARD FOR YOUR EFFORT</p>
+          <h1>Scratch cards</h1>
+          <p class="subheading">Reach each points milestone to reveal a product.</p>
+        </div>
+        <div class="gift-mark" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="points-panel" aria-label="Your points">
+        <div>
+          <span class="points-label">YOUR POINTS</span>
+          <div class="points-value"><strong id="currentPoints">—</strong><span>pts</span></div>
+          <p id="pointsMessage">Keep going — your next product card is waiting.</p>
+        </div>
+        <div class="points-icon" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-top">
+          <strong id="nextMilestoneText">Next card: — pts</strong>
+          <span id="pointsToGo">— pts to go</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-foot">
+          <span id="progressCurrent">— pts</span>
+          <span id="progressTarget">— pts</span>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>Your product cards</h2>
+          <p>Unlock a different product at each milestone.</p>
+        </div>
+        <span class="count-pill" id="cardCount">0 cards</span>
+      </div>
+
+      <div id="scratchCardsStatus" class="status-message" role="status">Loading your scratch cards…</div>
+      <section id="scratchCardsGrid" class="cards-grid" aria-live="polite"></section>
+
+      <section class="how-panel" id="how-it-works">
+        <div class="how-heading">
+          <span class="how-icon">✧</span>
+          <div>
+            <h2>How it works</h2>
+            <p>Earn points, unlock a card, and reveal its product.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step">
+            <span>01</span>
+            <div><h3>Earn points</h3><p>Complete goals, habits and other activities.</p></div>
+          </article>
+          <article class="step">
+            <span>02</span>
+            <div><h3>Unlock cards</h3><p>Reach the milestone shown on each card.</p></div>
+          </article>
+          <article class="step">
+            <span>03</span>
+            <div><h3>Reveal product</h3><p>Scratch the cover to reveal the product listing.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="home.html"><span>⌂</span>Home</a>
+      <a href="goals.html"><span>◎</span>Goals</a>
+      <a href="share.html"><span class="share-plus">+</span>Share</a>
+      <a href="feed.html"><span>☷</span>Feed</a>
+      <a href="profile.html" class="active"><span>◯</span>Profile</a>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="scratchModal" hidden>
+    <section class="scratch-modal" role="dialog" aria-modal="true" aria-labelledby="scratchTitle">
+      <button class="modal-close" id="closeScratchModal" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR PRODUCT IS READY</p>
+      <h2 id="scratchTitle">Scratch to reveal</h2>
+      <p class="scratch-hint">Use your mouse or finger to clear the silver layer.</p>
+      <div class="scratch-surface">
+        <div class="scratch-underlay">
+          <strong>VYLOOP</strong>
+          <span>YOUR PRODUCT IS<br>UNDER HERE</span>
+          <small>Keep scratching to reveal</small>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch the silver cover to reveal your product"></canvas>
+      </div>
+      <p class="scratch-progress" id="scratchProgress">Scratch at least 40% of the card.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="rewardModal" hidden>
+    <section class="reward-modal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+      <button class="modal-close" id="closeRewardModal" aria-label="Close">×</button>
+      <div class="reward-spark">✦　✧　✦</div>
+      <p class="eyebrow">YOUR PRODUCT</p>
+      <h2 id="rewardTitle">Product revealed!</h2>
+      <p class="reward-description" id="rewardDescription"></p>
+      <div class="coupon-code-wrap">
+        <span>PRODUCT NAME</span>
+        <div><strong id="revealedCouponCode">—</strong></div>
+        <small id="copyFeedback" aria-live="polite"></small>
+      </div>
+      <p class="reward-points" id="rewardPoints"></p>
+      <p class="merchant-note" id="merchantNote">
+        This opens the product listing on the retailer's website. Price and availability may change.
+      </p>
+      <button class="primary-button" id="shopNowButton" type="button" disabled>
+        Product link coming soon
+      </button>
+      <p class="small-note">Product details appear after you scratch the card.</p>
+    </section>
+  </div>
+
+  <script src="api.js"></script>
+<script src="js/scratch-cards.js"></script>
+</body>
+</html>

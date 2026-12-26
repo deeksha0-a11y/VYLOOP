@@ -1,12 +1,7 @@
+
 package com.vyloop.backend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,7 +19,7 @@ public class ScratchCoupon {
     private String rewardDescription;
 
     @Column(nullable = false)
-    private int rewardPoints;
+    private int rewardPoints = 0;
 
     @Column(nullable = false, unique = true, length = 32)
     private String codePrefix;
@@ -35,31 +30,27 @@ public class ScratchCoupon {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    public Long getId() {
-        return id;
-    }
+    @Column(name = "product_name", length = 150)
+    private String productName;
 
-    public String getTitle() {
-        return title;
-    }
+    @Column(name = "product_url", length = 1000)
+    private String productUrl;
 
-    public String getRewardDescription() {
-        return rewardDescription;
-    }
+    @Column(name = "product_image_url", length = 1000)
+    private String productImageUrl;
 
-    public int getRewardPoints() {
-        return rewardPoints;
-    }
+    @Column(name = "milestone_points")
+    private Integer milestonePoints;
 
-    public String getCodePrefix() {
-        return codePrefix;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public String getRewardDescription() { return rewardDescription; }
+    public int getRewardPoints() { return rewardPoints; }
+    public String getCodePrefix() { return codePrefix; }
+    public boolean isActive() { return active; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getProductName() { return productName; }
+    public String getProductUrl() { return productUrl; }
+    public String getProductImageUrl() { return productImageUrl; }
+    public Integer getMilestonePoints() { return milestonePoints; }
 }
