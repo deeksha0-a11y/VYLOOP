@@ -1,7 +1,12 @@
 
 -- Convert existing scratch-card rewards into product cards.
--- Product columns already exist, so do not add them again.
--- Keep uk_scratch_user_coupon to prevent duplicate claims.
+
+-- Add the product-specific columns required by this migration.
+ALTER TABLE scratch_coupons
+    ADD COLUMN product_name VARCHAR(255) NULL,
+    ADD COLUMN milestone_points INT NOT NULL DEFAULT 0;
+
+-- Convert existing rewards into product cards.
 
 UPDATE scratch_coupons
 SET title = 'Study Lamp',
