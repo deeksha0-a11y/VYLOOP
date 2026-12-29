@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS password_reset_tokens (
 
 CREATE TABLE IF NOT EXISTS fcm_tokens (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    token VARCHAR(1000) NOT NULL,
+    token VARCHAR(512) NOT NULL,
     user_id BIGINT NOT NULL,
     created_at DATETIME(6),
     active BIT NOT NULL,
