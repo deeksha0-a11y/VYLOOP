@@ -1,3 +1,4 @@
+
 package com.vyloop.backend.config;
 
 import com.google.auth.oauth2.GoogleCredentials;
@@ -29,23 +30,29 @@ public class FirebaseConfig {
             return FirebaseApp.getInstance();
         }
 
-        GoogleCredentials credentials;
+        boolean credentialsPresent =
+                firebaseServiceAccountJson != null
+                && !firebaseServiceAccountJson.isBlank();
 
-        if (firebaseServiceAccountJson != null
-                && !firebaseServiceAccountJson.isBlank()) {
+        System.out.println(
+                "Firebase JSON variable present: " + credentialsPresent
+        );
 
-            ByteArrayInputStream inputStream =
-                    new ByteArrayInputStream(
-                            firebaseServiceAccountJson.getBytes(
-                                    StandardCharsets.UTF_8
-                            )
-                    );
-
-            credentials = GoogleCredentials.fromStream(inputStream);
-
-        } else {
-            credentials = GoogleCredentials.getApplicationDefault();
+        if (!credentialsPresent) {
+            throw new IllegalStateException(
+                    "Firebase credentials are missing. "
+                    + "Check FIREBASE_SERVICE_ACCOUNT_JSON in Railway."
+            );
         }
+
+        GoogleCredentials credentials =
+                GoogleCredentials.fromStream(
+                        new ByteArrayInputStream(
+                                firebaseServiceAccountJson.getBytes(
+                                        StandardCharsets.UTF_8
+                                )
+                        )
+                );
 
         FirebaseOptions options = FirebaseOptions.builder()
                 .setCredentials(credentials)
