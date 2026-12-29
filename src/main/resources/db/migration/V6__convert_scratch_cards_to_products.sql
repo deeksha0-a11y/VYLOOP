@@ -1,10 +1,12 @@
 
--- Convert existing scratch-card rewards into product cards.
+-- Convert scratch-card rewards into product cards.
 
--- Add the product-specific columns required by this migration.
+-- Add all product columns required by ScratchCoupon.java.
 ALTER TABLE scratch_coupons
-    ADD COLUMN product_name VARCHAR(255) NULL,
-    ADD COLUMN milestone_points INT NOT NULL DEFAULT 0;
+    ADD COLUMN product_name VARCHAR(150) NULL,
+    ADD COLUMN product_url VARCHAR(1000) NULL,
+    ADD COLUMN product_image_url VARCHAR(1000) NULL,
+    ADD COLUMN milestone_points INT NULL;
 
 -- Convert existing rewards into product cards.
 
