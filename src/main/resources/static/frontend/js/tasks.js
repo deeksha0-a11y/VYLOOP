@@ -715,24 +715,7 @@ function renderCalendar() {
         dayNumber.textContent = date.getDate();
 
         day.append(weekday, dayNumber);
+
         daysElement.appendChild(day);
     }
 }
-
-window.openTaskWorkspace = function (type) {
-    const choiceScreen =
-        document.getElementById("taskChoiceScreen");
-
-    const workspace =
-        document.getElementById("taskWorkspace");
-
-    if (choiceScreen) {
-        choiceScreen.style.display = "none";
-    }
-
-    if (workspace) {
-        workspace.hidden = false;
-    }
-
-    switchTaskType(type);
-};
