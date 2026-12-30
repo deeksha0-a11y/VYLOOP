@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 public class FriendConnectionService {
@@ -167,17 +169,23 @@ public class FriendConnectionService {
     public List<FriendConnectionResponse> getFriends(String email) {
         User user = getCurrentUser(email);
 
-        return friendRepository.findAllForUser(
-                user.getId(), FriendRequestStatus.ACCEPTED
-        ).stream()
-                .map(f -> {
-                    User other = f.getSender().getId().equals(user.getId())
-                            ? f.getReceiver()
-                            : f.getSender();
+        Map<Long, FriendConnectionResponse> uniqueFriends =
+                new LinkedHashMap<>();
 
-                    return toResponse(f, other);
-                })
-                .toList();
+        for (FriendConnection connection : friendRepository.findAllForUser(
+                user.getId(), FriendRequestStatus.ACCEPTED
+        )) {
+            User other = connection.getSender().getId().equals(user.getId())
+                    ? connection.getReceiver()
+                    : connection.getSender();
+
+            uniqueFriends.putIfAbsent(
+                    other.getId(),
+                    toResponse(connection, other)
+            );
+        }
+
+        return List.copyOf(uniqueFriends.values());
     }
 
     @Transactional
