@@ -15,8 +15,23 @@
             <h1>Tasks</h1>
             <p>Plan your goals and reminders</p>
         </header>
+        <section id="taskChoiceScreen" class="task-form-card">
+    <h2>What would you like to add?</h2>
 
-        <main class="task-content">
+    <div class="task-type-switch">
+        <button type="button"
+                onclick="openTaskWorkspace('reminder')">
+            Reminders
+        </button>
+
+        <button type="button"
+                onclick="openTaskWorkspace('goal')">
+            Goals
+        </button>
+    </div>
+</section>
+
+        <main class="task-content" id="taskWorkspace" hidden>
 
             <!-- Calendar -->
             <section class="task-calendar">
