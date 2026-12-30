@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const friendsList = document.getElementById("friendsList");
     const ownAvatar = document.getElementById("ownAvatar");
@@ -31,6 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let friendSearchTimer = null;
     let friendSearchRequestId = 0;
+
+    let incomingRequestsLoading = false;
 
     function showMessage(message, isError = false) {
         if (!friendMessage) return;
@@ -162,12 +163,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const item = document.createElement("div");
                 item.className = "feed-profile-item";
 
-     const circle = createAvatar(
-    name,
-    friend.profilePictureUrl
-        ? new URL(friend.profilePictureUrl, window.location.origin).href
-        : null
-      );
+                const circle = createAvatar(
+                    name,
+                    friend.profilePictureUrl
+                        ? new URL(friend.profilePictureUrl, window.location.origin).href
+                        : null
+                );
+
                 const label = document.createElement("span");
                 label.className = "feed-profile-label";
                 label.textContent = name;
@@ -277,8 +279,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Load incoming friend requests.
     async function loadIncomingRequests() {
-        if (!incomingNotifications) return;
+        if (!incomingNotifications || incomingRequestsLoading) return;
+
+        incomingRequestsLoading = true;
 
         try {
             const requests = await apiRequest(
@@ -305,6 +310,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 accept.type = "button";
 
                 accept.addEventListener("click", async () => {
+                    accept.disabled = true;
+
                     try {
                         await apiRequest(
                             `/api/friends/requests/${getConnectionId(request)}/accept`,
@@ -314,6 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         await refreshFeed();
 
                     } catch (error) {
+                        accept.disabled = false;
+
                         showMessage(
                             error.message || "Could not accept request.",
                             true
@@ -327,6 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 reject.type = "button";
 
                 reject.addEventListener("click", async () => {
+                    reject.disabled = true;
+
                     try {
                         await apiRequest(
                             `/api/friends/requests/${getConnectionId(request)}/reject`,
@@ -336,6 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         await loadIncomingRequests();
 
                     } catch (error) {
+                        reject.disabled = false;
+
                         showMessage(
                             error.message || "Could not reject request.",
                             true
@@ -357,6 +370,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Could not load incoming requests:", error);
+        } finally {
+            incomingRequestsLoading = false;
         }
     }
 
@@ -400,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const token = localStorage.getItem("accessToken");
 
             const response = await fetch(
-                `http://localhost:8094${imageUrl}`,
+                `${window.location.origin}${imageUrl}`,
                 {
                     headers: token
                         ? { Authorization: `Bearer ${token}` }
@@ -727,12 +742,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const result = await apiRequest(
                 `/api/posts?page=${page}&size=20`
             );
+
             const pagePosts = result.content || [];
             posts = append ? posts.concat(pagePosts) : pagePosts;
             nextPostsPage = result.hasNext ? result.page + 1 : null;
+
             if (loadMorePostsButton) {
                 loadMorePostsButton.hidden = !result.hasNext;
             }
+
             activityFeed.innerHTML = "";
 
             if (!posts?.length) {
@@ -784,7 +802,10 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Could not load posts:", error);
             activityFeed.textContent =
                 "Could not load posts. Please refresh.";
-            if (loadMorePostsButton) loadMorePostsButton.hidden = true;
+
+            if (loadMorePostsButton) {
+                loadMorePostsButton.hidden = true;
+            }
         }
     }
 
@@ -860,8 +881,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (notificationsToggle && notificationsContent) {
         notificationsToggle.addEventListener("click", () => {
             notificationsContent.hidden = !notificationsContent.hidden;
+
+            if (!notificationsContent.hidden) {
+                loadIncomingRequests();
+            }
         });
     }
 
+    // Initial page load.
     refreshFeed();
+
+    // Check for new incoming friend requests every 10 seconds.
+    setInterval(() => {
+        loadIncomingRequests();
+    }, 10000);
 });

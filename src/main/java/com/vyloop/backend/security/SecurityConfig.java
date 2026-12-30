@@ -32,30 +32,20 @@ public class SecurityConfig {
 
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-
             .csrf(csrf -> csrf.disable())
-
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
-
             .authorizeHttpRequests(auth -> auth
-
-                // Allow OPTIONS requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Public frontend pages and resources
                 .requestMatchers(
                     "/",
                     "/index.html",
                     "/login.html",
-
-                    // Scratch card frontend files
                     "/frontend/scratch-cards.html",
                     "/frontend/scratch-cards.css",
                     "/frontend/scratch-cards.js",
-
-                    // Other frontend resources
                     "/frontend",
                     "/frontend/**",
                     "/css/**",
@@ -68,20 +58,17 @@ public class SecurityConfig {
                     "/error"
                 ).permitAll()
 
-                // Public password recovery
                 .requestMatchers(
                     "/api/auth/forgot-password",
                     "/api/auth/reset-password"
                 ).permitAll()
 
-                // Swagger
                 .requestMatchers(
                     "/swagger-ui/**",
                     "/v3/api-docs/**",
                     "/swagger-ui.html"
                 ).permitAll()
 
-                // Public authentication and email verification
                 .requestMatchers(
                     "/api/auth/register",
                     "/api/auth/login",
@@ -90,16 +77,10 @@ public class SecurityConfig {
                     "/api/auth/verify-email"
                 ).permitAll()
 
-                // Public uploads
                 .requestMatchers("/uploads/**").permitAll()
-
-                // Admin endpoints
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-
-                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
-
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -114,6 +95,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(List.of(
+            "https://vyloop-production.up.railway.app",
             "http://127.0.0.1:5500",
             "http://localhost:5500",
             "http://localhost:8094",
