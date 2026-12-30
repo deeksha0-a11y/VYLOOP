@@ -1,5 +1,8 @@
+
 package com.vyloop.backend.exception;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -11,14 +14,18 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-    @ExceptionHandler(DuplicateHabitCompletionException.class)
-public ResponseEntity<Map<String, String>> handleDuplicateHabitCompletion(
-        DuplicateHabitCompletionException ex) {
 
-    return ResponseEntity
-            .status(HttpStatus.CONFLICT)
-            .body(Map.of("error", ex.getMessage()));
-}
+    private static final Logger log =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(DuplicateHabitCompletionException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicateHabitCompletion(
+            DuplicateHabitCompletionException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("error", ex.getMessage()));
+    }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> handleException(
@@ -63,6 +70,8 @@ public ResponseEntity<Map<String, String>> handleDuplicateHabitCompletion(
     public ResponseEntity<Map<String, String>> handleDataIntegrity(
             DataIntegrityViolationException ex) {
 
+        log.error("Database integrity error", ex);
+
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(Map.of("error", "Email already registered"));
@@ -80,6 +89,8 @@ public ResponseEntity<Map<String, String>> handleDuplicateHabitCompletion(
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGeneralException(
             Exception ex) {
+
+        log.error("UNHANDLED BACKEND ERROR:", ex);
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
