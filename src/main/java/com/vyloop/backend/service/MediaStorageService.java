@@ -76,9 +76,18 @@ public class MediaStorageService {
         try (InputStream input = content) {
 
             if (cloudinary.isPresent()) {
+
                 try {
+                    // Read the uploaded image into a byte array.
+                    // Cloudinary supports byte[] as an upload parameter.
+                    byte[] imageBytes = input.readAllBytes();
+
+                    if (imageBytes.length == 0) {
+                        throw new IOException("Uploaded image is empty");
+                    }
+
                     cloudinary.get().uploader().upload(
-                            input,
+                            imageBytes,
                             ObjectUtils.asMap(
                                     "public_id", publicId(objectKey),
                                     "asset_folder", assetFolder(objectKey),
@@ -211,8 +220,6 @@ public class MediaStorageService {
         return expectedFolder + "/" + filename;
     }
 
-    // Cloudinary public ID is the filename without its extension.
-    // This matches the images already uploaded through the dashboard.
     private String publicId(String objectKey) {
 
         int slash = objectKey.lastIndexOf('/');
