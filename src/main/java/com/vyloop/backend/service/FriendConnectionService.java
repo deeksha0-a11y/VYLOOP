@@ -37,6 +37,7 @@ public class FriendConnectionService {
                 ));
     }
 
+    @Transactional(readOnly = true)
     public List<FriendUserResponse> searchUsers(
             String query, String email
     ) {
@@ -101,6 +102,7 @@ public class FriendConnectionService {
         return toResponse(saved, receiver);
     }
 
+    @Transactional(readOnly = true)
     public List<FriendConnectionResponse> getIncomingRequests(
             String email
     ) {
@@ -114,6 +116,7 @@ public class FriendConnectionService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public List<FriendConnectionResponse> getOutgoingRequests(
             String email
     ) {
@@ -160,6 +163,7 @@ public class FriendConnectionService {
         friendRepository.save(request);
     }
 
+    @Transactional(readOnly = true)
     public List<FriendConnectionResponse> getFriends(String email) {
         User user = getCurrentUser(email);
 
