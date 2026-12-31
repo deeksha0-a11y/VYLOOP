@@ -48,15 +48,12 @@ document.addEventListener("DOMContentLoaded", function () {
         ?.addEventListener("click", logoutUser);
 });
 
-const PROFILE_API_ORIGIN =
-    window.location.port === "8094"
-        ? window.location.origin
-        : "http://localhost:8094";
+
+const PROFILE_API_ORIGIN = window.location.origin;
 
 let currentProfile = null;
 let selectedProfilePicture = null;
 let temporaryPreviewUrl = null;
-
 
 // LOAD PROFILE
 async function loadProfile() {
