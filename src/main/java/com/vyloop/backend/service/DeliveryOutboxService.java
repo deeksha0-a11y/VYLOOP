@@ -1,9 +1,12 @@
+
 package com.vyloop.backend.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vyloop.backend.model.DeliveryOutbox;
 import com.vyloop.backend.repository.DeliveryOutboxRepository;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +23,9 @@ import java.util.Base64;
 
 @Service
 public class DeliveryOutboxService {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(DeliveryOutboxService.class);
 
     private static final int NONCE_LENGTH = 12;
     private static final int TAG_BITS = 128;
@@ -86,6 +92,9 @@ public class DeliveryOutboxService {
             record.setAvailableAt(LocalDateTime.now());
             repository.save(record);
         } catch (Exception exception) {
+            logger.error("Failed to queue {} notification delivery",
+                    channel, exception);
+
             throw new IllegalStateException(
                     "Unable to queue notification delivery", exception);
         }
