@@ -121,7 +121,8 @@ public class DeliveryOutboxDispatcher {
         logger.warn("Delivery {} failed with {}; retry {} scheduled",
                 delivery.getId(),
                 exception.getClass().getSimpleName(),
-                attempts);
+                attempts,
+                exception);
     }
 
     @Scheduled(cron = "0 0 3 * * *")
